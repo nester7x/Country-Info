@@ -1,0 +1,11 @@
+<div class="relative max-w-[1200px] mx-auto px-[16px]">
+  @if (isLoading$ | async) {
+    <mat-progress-bar class="!absolute !top-0 !h-1" mode="query" />
+  }
+  <header class="flex justify-between items-center py-[10px] px-[16px] w-full bg-[#c603fc] rounded-[4px]">
+    <div class="text-[#ffffff] cursor-pointer" [routerLink]="['/']">Country App</div>
+  </header>
+  <div class="overflow-hidden">
+    <router-outlet />
+  </div>
+</div>

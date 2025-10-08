@@ -1,0 +1,38 @@
+<div class="flex flex-col gap-[32px] py-[16px]">
+  @if (randomCountries.length) {
+    <div class="flex flex-col gap-[16px]">
+      <div>Holidays</div>
+      <div class="flex flex-wrap justify-between gap-[8px] w-full">
+        @for (country of randomCountries; track country.country.countryCode) {
+          <div class="p-[16px] border rounded-[4px] border-[#98a2a6]">
+            <div class="font-bold">{{ country.country.name }}</div>
+            <div>Holiday: {{ country.nextHoliday.localName }} on {{ country.nextHoliday.date | date }}</div>
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  <div class="flex flex-col gap-[16px]">
+    <form class="w-full">
+      <input
+        class="p-[4px] w-full rounded-[4px] border solid border-[#98a2a6]"
+        type="email"
+        matInput
+        [formControl]="searchControl"
+        placeholder="Type to search a country..." />
+    </form>
+
+    <div class="flex gap-[4px] w-full items-start">
+      @if (countries.length) {
+        <div class="flex flex-wrap gap-[6px] items-start">
+          @for (country of countries; track country.countryCode) {
+            <div class="cursor-pointer p-[4px] rounded-[4px] border solid border-[#98a2a6]" [routerLink]="['/', routes.country, country.countryCode]">
+              {{ country.name }}
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</div>

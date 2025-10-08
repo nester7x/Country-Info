@@ -1,0 +1,34 @@
+<div class="py-[16px]">
+  <div class="year-switcher flex gap-[8px] mb-[16px] overflow-x-auto">
+    @for (year of years; track year) {
+      <button
+        class="px-[16px] py-[8px] rounded-[4px] border cursor-pointer border-[#98a2a6]"
+        [class.bg-[#c603fc]]="year === selectedYear"
+        [class.text-[#ffffff]]="year === selectedYear"
+        (click)="getHolidaysByYear(year)">
+        {{ year }}
+      </button>
+    }
+  </div>
+
+  <div>
+    <div class="flex flex-col gap-[8px]">
+      @for (holiday of currentYearHolidays; track holiday.date) {
+        <div class="p-[16px] border rounded-[4px] border-[#98a2a6]">
+          <div class="font-bold">{{ holiday.name }}</div>
+          <div>Holiday: {{ holiday.localName }} on {{ holiday.date | date }}</div>
+          @if (holiday.types.length > 1) {
+            <div>
+              Types:
+              @for (type of holiday.types; track type) {
+                <span>{{ type }}</span>
+              }
+            </div>
+          } @else {
+            <div>Type: {{ holiday.types[0] }}</div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</div>
